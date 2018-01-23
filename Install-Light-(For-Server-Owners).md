@@ -157,14 +157,18 @@ Go to triggers, and find the trigger that is loading KI.lua
 
 You will need to change the path that KI is loading from to the location you copied on your computer. In Lua slashes need to be escaped, so if you copied the scripts in location
 
-C:\DCSMissions\KI
+_**C:\DCSMissions\KI**_
 
 You will need to change 
 
+```Lua
 assert(loadfile("C:\\Users\\david\\Documents\\GitHub\\KI\\DCSScripts\\KI.lua"))("C:\\Users\\david\\Documents\\GitHub\\KI\\DCSScripts\\")
+```
 
 To
 
+```Lua
 assert(loadfile("C:\\DCSMissions\\KI\\KI.lua"))("C:\\DCSMissions\\KI\\")
+```
 
 The first path should be to the KI.lua file, the second path should be to the parent folder with the \\ included at the end. This is so that the other scripts can be loaded in to DCS at runtime dynamically.
