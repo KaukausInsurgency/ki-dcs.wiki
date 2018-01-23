@@ -68,50 +68,73 @@ This file is in JSON format and may initially be minimized to one line - if you 
 
 Inside this file there are a number of configuration options that you can tweak as a server owner to optimize performance, welcome messages, etc.
 
-_**["RefreshMissionData"] = false**_
+_**"TCP_SERVER_IP": "127.0.0.1"**_
+
+The address of the TCP Server. This is a service that runs at the database server. This is what actually allows your server to talk to our server and exchange data, as well as access to the live map, player stats, making your server listed on our website. We will be providing a list of IP Addresses + Ports where you can connect in the future. If you are a new server owner wishing to connect to our services, you will need to reach out to us so that we can whitelist your server IP address.
+
+_**"TCP_SERVER_PORT": 9983**_
+
+The poort number of the TCP Server. This is a service that runs at the database server. This is what actually allows your server to talk to our server and exchange data, as well as access to the live map, player stats, making your server listed on our website. We will be providing a list of IP Addresses + Ports where you can connect in the future. If you are a new server owner wishing to connect to our services, you will need to reach out to us so that we can whitelist your server IP address.
+
+_**"RefreshMissionData": false**_
+
 This setting determines whether the database should delete all [capture_point, depot] records and reload new ones each time a session is created. This will cause issues with SignalR temporarily and will involve refreshing the game page so that the new IDs are referenced on the page. Do this only when you are testing adding new locations on the map and testing the results of that work. This setting should be turned OFF in live environment (set to false).
   
-_**["MissionName"] = "Kaukasus Insurgency"**_
+_**"MissionName": "Kaukasus Insurgency"**_
+
 This setting is used to turn the server mod ON/OFF. The server sided mod checks to see if you are running a valid mission before doing anything. It does this by checking the name of the MissionName config file and comparing it with the mission name you are loading (the .miz file). If the keywords/phrase of the MissionName is found inside the .miz filename, then the mod will turn 'ON' and do logic and code. By default it's set to 'Kaukasus Insurgency' so if you'd like to keep it this way, save your .miz file to 'Kaukasus Insurgency.miz' so that it will run when that mission is loaded.
 
+_**"ServerName": "Dev Kaukasus Insurgency Server"**_
 
+This setting is used to name your server and is what users would see when browsing the server list on the website.
+
+_**"MissionRestartTime": 14400**_
+
+This setting is used to send back to the website the restart time of your server. It is recommend to restart the mission every 4 hours minimum to prevent crashes/lockups/memory leaks. The number is the time in seconds (4 hours = 14400 seconds). You will still need to manually sync this up with the mission so that the mission actually reloads after 4 hours for this number to be meaningful to the user.
+
+_**"WelcomeMessages": ["Welcome to Kaukasus Insurgency - We hope you enjoy your time here",**_
+	_**"Please check the briefing and the F10 Map for information about active missions, objectives, and enemies",**_
+	_**"Our website is www.examplewebsite.com - please visit us for more info",**_
+	_**"PLEASE UPDATE YOUR SIMPLE RADIO TO 1.2.8.1"]**_
+
+This setting lets you specify messages to the player when they connect (these show up in the left chat/server window in game). You can have as many messages as you want and whatever content you want.
 
 ### Developer Specific Configuration
 
 We recommend not touching these settings unless troubleshooting performance issues in your mission. Warning that changing these values can have drastic impacts to performance and real-time updates on the live map.
 
-_**["DataRefreshRate"] = 5**_
+_**"GAMEGUI_RECEIVE_PORT": 6006**_
+
+The UDP Port number the server mod will use to receive data from the mission scripting environment. Recommend keeping this as is unless there are conflicts or issues connecting. Ensure that the setting in _**KI_Config.lua**_ (**KI.Config.SERVERMOD_SEND_TO_PORT**) matches this value!
+
+_**"GAMEGUI_SEND_TO_PORT": 6005**_
+
+The UDP Port number the server mod will use to send data to the mission scripting environment. Recommend keeping this as is unless there are conflicts or issues connecting. Ensure that the setting in _**KI_Config.lua**_ (**KI.Config.SERVERMOD_RECEIVE_PORT**) matches this value!
+
+_**"SERVER_SESSION_SEND_TO_PORT": 6007**_
+
+The UDP Port number the server mod will use to send ServerID + SessionID data to the mission scripting environment. Recommend keeping this as is unless there are conflicts or issues connecting. Ensure that the setting in _**KI_Config.lua**_ (**KI.Config.SERVER_SESSION_RECEIVE_PORT**) matches this value!
+
+_**"DataRefreshRate": 5**_
+
 This setting determines how often the server sided mod should read data from the UDP Socket that the mission scripting environment is sending on. The number is time in seconds. Best to leave this as is.
 
-_**["BanCheckRate"] = 300**_
+_**"BanCheckRate": 300**_
+
 This setting determines how often the server should send a request for a new banlist from the server. KI uses banlist managed in the database to identify banned players and kick them from the game either while they are playing, or before they can slot in. The number is time in seconds.
 
-_**["InitCheckRate"] = 5**_
+_**"InitCheckRate": 5**_
+
 Determines how often the server will try to contact the TCP Server for session if it failed to get the new session. Recommended not to touch.
 
-_**["TCPCheckReceiveRate"] = 5**_
+_**"TCPCheckReceiveRate": 5**_
+
 Determines how often the server should try to receive data from the Database/TCP Server. Changing this setting will impact how long it takes for a player to slot in. Before a player can slot into any airframe (upon joining the server), we send a request to the database to either fetch the player record, or create a new one. The player is not allowed to slot in until we have received the player record. Thus if changing this to 30 seconds for example, expect players to wait 30 seconds before being able to slot in when first joining the server. We recommend keeping this between 5 and 10 seconds at most.
 
-_**["HeartbeatCheckRate"] = 30**_
+_**"HeartbeatCheckRate": 30**_
+
 Determines how often a heartbeat request is sent to the TCP server. This is used to keep track of the server status and the health of the connection. If the back end has not received a heartbeat response in 5 minutes or more, it marks the server as 'Offline'. Recommend keeping this between 10 and 30 seconds.
 
-_**["ServerPlayerID"] = 1**_
-The player ID of the server that is hosting the mission (host will always be PlayerID 1). DO NOT TOUCH.
+_**"ServerPlayerID": 1**_
 
-_**["ServerName"] = "Dev Kaukasus Insurgency Server"**_
-This setting is used to name your server 
-    KIServer.Config.MissionRestartTime = 14400  -- 4 hrs time until restart
-    
-    KIServer.Config.GAMEGUI_SEND_TO_PORT = 6005
-    KIServer.Config.SERVER_SESSION_SEND_TO_PORT = 6007
-    KIServer.Config.GAMEGUI_RECEIVE_PORT = 6006 
-    KIServer.Config.TCP_SERVER_PORT = 9983
-    KIServer.Config.TCP_SERVER_IP = "127.0.0.1"
-    
-    KIServer.Config.WelcomeMessages =
-    {
-      "Welcome to Kaukasus Insurgency - We hope you enjoy your time here",
-      "Please check the briefing and the F10 Map for information about active missions, objectives, and enemies",
-      "Our website is www.examplewebsite.com - please visit us for more info",
-      "PLEASE UPDATE YOUR SIMPLE RADIO TO 1.2.8.1"
-    }
+The player ID of the server that is hosting the mission (host will always be PlayerID 1). DO NOT TOUCH.
