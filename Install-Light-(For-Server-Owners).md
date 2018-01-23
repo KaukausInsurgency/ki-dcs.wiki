@@ -153,7 +153,7 @@ In DCS ME, open up the mission in question that you would like to use. In the al
 
 Go to triggers, and find the trigger that is loading KI.lua
 
-![DCS ME Image](https://drive.google.com/open?id=1FhwigDEUcWcvFVUR5tIj1CefjqJevoGr)
+![DCS ME Image](https://drive.google.com/file/d/1FhwigDEUcWcvFVUR5tIj1CefjqJevoGr/view)
 
 You will need to change the path that KI is loading from to the location you copied on your computer. In Lua slashes need to be escaped, so if you copied the scripts in location
 
