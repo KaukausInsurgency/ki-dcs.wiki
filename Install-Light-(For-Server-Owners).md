@@ -138,3 +138,33 @@ Determines how often a heartbeat request is sent to the TCP server. This is used
 _**"ServerPlayerID": 1**_
 
 The player ID of the server that is hosting the mission (host will always be PlayerID 1). DO NOT TOUCH.
+
+## 6) Copy DCSScripts to folder on your system
+
+This folder should be copied as is with all the contents inside it. We recommend renaming the folder to 'KI' or 'KIMission' to keep things organized. Once you have copied it to a location you want to store it, make sure you copy the full path as you will need it for the next steps.
+
+## 7) Copy missions from DCSMissions to folder on your system.
+
+Copy all the missions from the DCSMissions folder to a location on your system. Depending on what configuration you used for the Server Mod 'MissionName' will need to ensure the .miz file name contains the keyword inside it.
+
+## 8) Open up a mission file in DCS ME, change parameters
+
+In DCS ME, open up the mission in question that you would like to use. In the alpha release, a full day-night cycle is implemented using a copy of the same mission with different start times. If you wish to have a full day-night cycle as well you will need to repeat these steps for all the missions.
+
+Go to triggers, and find the trigger that is loading KI.lua
+
+![DCS ME Image](https://drive.google.com/open?id=1FhwigDEUcWcvFVUR5tIj1CefjqJevoGr)
+
+You will need to change the path that KI is loading from to the location you copied on your computer. In Lua slashes need to be escaped, so if you copied the scripts in location
+
+C:\DCSMissions\KI
+
+You will need to change 
+
+assert(loadfile("C:\\Users\\david\\Documents\\GitHub\\KI\\DCSScripts\\KI.lua"))("C:\\Users\\david\\Documents\\GitHub\\KI\\DCSScripts\\")
+
+To
+
+assert(loadfile("C:\\DCSMissions\\KI\\KI.lua"))("C:\\DCSMissions\\KI\\")
+
+The first path should be to the KI.lua file, the second path should be to the parent folder with the \\ included at the end. This is so that the other scripts can be loaded in to DCS at runtime dynamically.
