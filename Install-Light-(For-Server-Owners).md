@@ -74,7 +74,7 @@ The address of the TCP Server. This is a service that runs at the database serve
 
 _**"TCP_SERVER_PORT": 9983**_
 
-The poort number of the TCP Server. This is a service that runs at the database server. This is what actually allows your server to talk to our server and exchange data, as well as access to the live map, player stats, making your server listed on our website. We will be providing a list of IP Addresses + Ports where you can connect in the future. If you are a new server owner wishing to connect to our services, you will need to reach out to us so that we can whitelist your server IP address.
+The port number of the TCP Server. This is a service that runs at the database server. This is what actually allows your server to talk to our server and exchange data, as well as access to the live map, player stats, making your server listed on our website. We will be providing a list of IP Addresses + Ports where you can connect in the future. If you are a new server owner wishing to connect to our services, you will need to reach out to us so that we can whitelist your server IP address.
 
 _**"RefreshMissionData": false**_
 
@@ -172,3 +172,31 @@ assert(loadfile("C:\\DCSMissions\\KI\\KI.lua"))("C:\\DCSMissions\\KI\\")
 ```
 
 The first path should be to the KI.lua file, the second path should be to the parent folder with the \\ included at the end. This is so that the other scripts can be loaded in to DCS at runtime dynamically.
+
+## 9) Configure Mission **(KI_Config.lua, SLC_Config.lua, DWM_Config.lua, AICOM_Config.lua)**
+
+If you would like to tweak the mission or see what's possible, please open these files and read the comments. Warning that some of these config items depend on groups and objects named and defined in the mission. So if you set something incorrectly or the group / zone / etc does not exist in the mission you will get an error. Future documentation will be provided that will cover all the various settings and how they work.
+
+## 10) Setup and run SlingLoadEventsWatcher
+
+SlingLoadEventsWatcher is a .net program that scans the dcs log file periodically and pulls out slingload hook/unhook events. This data gets fed back into the mission scripts and triggers slingload hook/unhook events. You only need to run it once and leave it. As the game goes on, the watcher will pickup events and send them off to the mission to be processed.
+
+Copy the contents of the Release folder to a location on your computer. Edit the batch file _**Launch Sling Load Events Watcher.bat**_ - it will look similar to this:
+
+```
+"C:\Users\david\Documents\GitHub\KI\Release\SlingLoadEventsWatcherConsole.exe" "C:\Users\david\Saved Games\DCS\Logs" "C:\Users\david\Saved Games\DCS\Missions\KIAlpha\SlingloadEvents"
+```
+
+Depending on where you saved these files, you will need to update the paths here.
+
+Ie.
+
+C:\DCSMissions\KIMissions
+
+Change batch file like so:
+
+```
+"C:\DCSMissions\KIMissions\SlingLoadEventsWatcherConsole.exe" "C:\YOURUSERNAME\david\Saved Games\DCS\Logs" "C:\Users\YOURUSERNAME\Saved Games\DCS\Missions\Kaukasus Insurgency\SlingloadEvents"
+```
+
+The first parameter after .exe is the path to your DCS log file. The second parameter is the path to the SlingLoadEvents folder where messages will be queued. 
