@@ -76,9 +76,19 @@ _**"TCP_SERVER_PORT": 9983**_
 
 The port number of the TCP Server. This is a service that runs at the database server. This is what actually allows your server to talk to our server and exchange data, as well as access to the live map, player stats, making your server listed on our website. We will be providing a list of IP Addresses + Ports where you can connect in the future. If you are a new server owner wishing to connect to our services, you will need to reach out to us so that we can whitelist your server IP address.
 
-_**"RefreshMissionData": false**_
+_**"RefreshMissionData": false**_ **_DEPRECATED_**
 
 This setting determines whether the database should delete all [capture_point, depot] records and reload new ones each time a session is created. This will cause issues with SignalR temporarily and will involve refreshing the game page so that the new IDs are referenced on the page. Do this only when you are testing adding new locations on the map and testing the results of that work. This setting should be turned OFF in live environment (set to false).
+
+**This setting is no longer available in KI versions 0.80 or higher**
+
+_**"SimpleRadioEnabled": false**_
+
+This setting controls whether simple radio information (such as ip + port) should show on the website live map for your server.
+
+_**"SimpleRadioIPAddress": ""**_
+
+If you are using simple radio on your server, please put the address in here and enable the configuration option above. This will show the typed address on the livemap for your server.
   
 _**"MissionName": "Kaukasus Insurgency"**_
 
@@ -87,6 +97,10 @@ This setting is used to turn the server mod ON/OFF. The server sided mod checks 
 _**"ServerName": "Dev Kaukasus Insurgency Server"**_
 
 This setting is used to name your server and is what users would see when browsing the server list on the website.
+
+_**"ServerDescription": "<p>My Example Description</p>"**_
+
+This setting allows you to put in a description about your server that will show on the live map. The limit on the number of characters is 900. Some basic HTML tags are allowed such as <p>, <b>, <strong>, however higher level html like <div>, <script>, <input> are forbidden. Any forbidden html will be escaped and show as text data on the site - this is done to prevent XSS attacks.
 
 _**"MissionRestartTime": 14400**_
 
