@@ -98,9 +98,9 @@ _**"ServerName": "Dev Kaukasus Insurgency Server"**_
 
 This setting is used to name your server and is what users would see when browsing the server list on the website.
 
-_**"ServerDescription": "<p>My Example Description</p>"**_
+_**"ServerDescription": "My Example Description"**_
 
-This setting allows you to put in a description about your server that will show on the live map. The limit on the number of characters is 900. Some basic HTML tags are allowed such as <p>, <b>, <strong>, however higher level html like <div>, <script>, <input> are forbidden. Any forbidden html will be escaped and show as text data on the site - this is done to prevent XSS attacks.
+This setting allows you to put in a description about your server that will show on the live map. The limit on the number of characters is 900. Some basic HTML tags are allowed such as p, b, strong, however higher level html like div, script, input are forbidden. Any forbidden html will be escaped and show as text data on the site - this is done to prevent XSS attacks.
 
 _**"MissionRestartTime": 14400**_
 
